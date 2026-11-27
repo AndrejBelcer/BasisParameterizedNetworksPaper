@@ -42,7 +42,34 @@ def main():
         output_root="outputs/examples",
         include_cutoff_in_name=False,
     )
-
+    
+    
+    # I ran the optimization further. These are the new results:
+    # Current best clean KID
+    MakeInference(
+        model_name="Checkpoint_K",
+        model_path="Checkpoint_K.pth",
+        seeds=[2000],
+        steps=32,
+        batch_size=2048,
+        num_samples=50000,
+        time_sampler=TimeSampler(method=TimeSamplingType.DETERMINISTIC_UNIFORM_BOUNDARY, lowest_t=0.02, highest_t=0.999),
+        output_root="outputs/examples",
+        include_cutoff_in_name=False,
+    )
+    
+    # Current best clean FID
+    MakeInference(
+        model_name="Checkpoint_F",
+        model_path="Checkpoint_F.pth",
+        seeds=[2000],
+        steps=40,
+        batch_size=2048,
+        num_samples=50000,
+        time_sampler=TimeSampler(method=TimeSamplingType.DETERMINISTIC_UNIFORM_BOUNDARY, lowest_t=0.001, highest_t=0.999),
+        output_root="outputs/examples",
+        include_cutoff_in_name=False,
+    )
 
 if __name__ == "__main__":
     folders = main()
