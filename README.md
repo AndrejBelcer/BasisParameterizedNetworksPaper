@@ -113,3 +113,9 @@ For multiple pair caches, first call `CreateInitialPairs` with the desired seed 
 - `src/core/globals.py`: central GPU configuration.
 
 This release focuses on the methods described in the paper. Unused experimental losses, layers and UI code are omitted.
+
+## Additional note
+I trained the model further with the defined KID refinement and then also FID refinement (for which I'll add the code, if that is allowed by the reviewers).
+Looks like I stopped the main training too soon (the results I sent in the initial document for the review), because further training improved the metrics further.
+The two additional checkpoints were added to the repository as Checkpoint_K and Checkpoint_F.
+If allowed, I would like to add the data from the 2 better checkpoints to the manuscript before the final version of the paper, replacing the current report on checkpoints B and C.
